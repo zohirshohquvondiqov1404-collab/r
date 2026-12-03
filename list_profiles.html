@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c9d6ff">
+    <title>Мой профиль</title>
+    <link rel="stylesheet" href="/list_profiles.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/list_profiles.html" aria-label="На мою страницу">
+            <span class="brand-mark" aria-hidden="true">✳</span> momenti
+        </a>
+        <span class="topbar-label">Моя страница</span>
+        <button class="logout-button" id="logout-button" type="button">Выйти</button>
+    </header>
+
+    <main class="profile-page">
+        <section class="daily-card" id="daily-question" aria-labelledby="daily-title">
+            <div class="daily-heading">
+                <span class="daily-icon" aria-hidden="true">?</span>
+                <div>
+                    <p class="eyebrow">ОДИН ВОПРОС ДЛЯ ВСЕХ</p>
+                    <h1 id="daily-title">Вопрос дня</h1>
+                </div>
+                <span class="daily-date" id="daily-date"></span>
+            </div>
+            <p class="daily-question-text" id="daily-question-text">Загружаем вопрос...</p>
+            <p class="daily-privacy">Ответ увидят другие участники. Не указывай личные данные.</p>
+
+            <form class="daily-answer-form" id="daily-answer-form">
+                <label class="visually-hidden" for="daily-answer-input">Твой ответ, до 200 символов</label>
+                <textarea class="text-field" id="daily-answer-input" maxlength="200" rows="2"
+                    placeholder="Поделись своей мыслью..." required></textarea>
+                <div class="daily-form-footer">
+                    <span class="daily-counter" id="daily-answer-counter">0 / 200</span>
+                    <button class="primary-button" id="daily-answer-button" type="submit">Ответить и открыть ленту</button>
+                </div>
+            </form>
+
+            <div class="my-daily-answer" id="my-daily-answer" hidden>
+                <span class="my-answer-label">Твой ответ</span>
+                <p id="my-daily-answer-text"></p>
+            </div>
+            <p class="daily-message" id="daily-message" role="status" aria-live="polite"></p>
+
+            <section class="daily-feed" id="daily-feed" aria-labelledby="daily-feed-title" hidden>
+                <div class="feed-heading">
+                    <div>
+                        <p class="eyebrow">ОТВЕТЫ ЗА СЕГОДНЯ</p>
+                        <h2 id="daily-feed-title">Что ответили другие</h2>
+                    </div>
+                    <div class="feed-actions">
+                        <span class="answer-count" id="daily-answer-count">0</span>
+                        <button class="refresh-button" id="refresh-daily-feed" type="button"
+                            aria-label="Обновить ответы">↻</button>
+                    </div>
+                </div>
+                <div class="daily-answers-list" id="daily-answers-list"></div>
+            </section>
+        </section>
+
+        <section class="profile-card" aria-labelledby="profile-name">
+            <div class="profile-intro">
+                <div class="avatar-ring">
+                    <div class="avatar">
+                        <img id="profile-avatar" alt="Фото профиля" hidden>
+                        <span id="avatar-fallback" aria-hidden="true">✦</span>
+                    </div>
+                </div>
+                <p class="eyebrow">ТВОЁ ПРОСТРАНСТВО</p>
+                <h1 id="profile-name">Загружаем профиль...</h1>
+                <p class="profile-email" id="profile-email"></p>
+                <p class="profile-bio" id="profile-bio"></p>
+                <button class="primary-button" id="edit-profile-button" type="button">
+                    ✎ &nbsp;Редактировать профиль
+                </button>
+            </div>
+
+            <div class="profile-divider"></div>
+
+            <section class="about-section" aria-labelledby="about-title">
+                <div class="section-heading">
+                    <span class="section-icon" aria-hidden="true">✦</span>
+                    <div>
+                        <p class="eyebrow">БЛИЖЕ К ТЕБЕ</p>
+                        <h2 id="about-title">Немного обо мне</h2>
+                    </div>
+                </div>
+                <div class="interests-list" id="profile-interests"></div>
+            </section>
+
+            <section class="fact-card" aria-labelledby="fact-title">
+                <span class="fact-sparkle" aria-hidden="true">✳</span>
+                <p class="eyebrow">ТВОЯ ИЗЮМИНКА</p>
+                <h2 id="fact-title">Факт обо мне</h2>
+                <p id="profile-fact">Добавь маленький факт, который помогает запомнить тебя.</p>
+            </section>
+
+            <p class="profile-message" id="profile-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <form class="edit-card" id="profile-form" hidden>
+            <div class="edit-heading">
+                <div>
+                    <p class="eyebrow">СДЕЛАЙ СТРАНИЦУ СВОЕЙ</p>
+                    <h2>Редактировать профиль</h2>
+                </div>
+                <button class="close-button" id="cancel-edit-button" type="button" aria-label="Закрыть">×</button>
+            </div>
+
+            <label class="photo-picker" for="avatar-input">
+                <span class="photo-picker-icon" aria-hidden="true">＋</span>
+                <span id="avatar-file-label">Добавить фото профиля</span>
+                <span class="field-hint">JPG, PNG или WebP · до 5 МБ</span>
+            </label>
+            <input id="avatar-input" class="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp">
+
+            <label class="field-label" for="name-input">Имя и фамилия</label>
+            <input class="text-field" id="name-input" name="name" maxlength="80" autocomplete="name" required>
+
+            <label class="field-label" for="bio-input">О себе</label>
+            <textarea class="text-field" id="bio-input" name="bio" maxlength="500" rows="3" placeholder="Например: собираю впечатления, а не вещи ✨"></textarea>
+            <span class="field-hint">До 500 символов</span>
+
+            <label class="field-label" for="interests-input">Мои интересы</label>
+            <input class="text-field" id="interests-input" name="interests" maxlength="180" placeholder="Книги, путешествия, кофе">
+            <span class="field-hint">Раздели интересы запятыми</span>
+
+            <label class="field-label" for="fact-input">Факт обо мне</label>
+            <input class="text-field" id="fact-input" name="fun_fact" maxlength="180" placeholder="Например: однажды встретил рассвет в горах">
+
+            <div class="edit-actions">
+                <button class="secondary-button" id="cancel-edit-action" type="button">Отмена</button>
+                <button class="primary-button" id="save-profile-button" type="submit">Сохранить</button>
+            </div>
+        </form>
+
+        <section class="moments-section" id="moments-board" aria-labelledby="moments-title">
+            <div class="moments-heading">
+                <div>
+                    <p class="eyebrow">НЕБОЛЬШИЕ ИСТОРИИ ИЗ ЖИЗНИ</p>
+                    <h2 id="moments-title">Доска моментов</h2>
+                    <p class="moments-subtitle">Фото, к которым хочется возвращаться.</p>
+                </div>
+                <span class="moment-count" id="moment-count">Твои моменты: 0 / 5</span>
+            </div>
+            <form class="moment-form" id="moment-form">
+                <label class="moment-photo-picker" for="moment-image-input">
+                    <span class="moment-photo-icon" aria-hidden="true">＋</span>
+                    <span id="moment-file-label">Выбрать фото</span>
+                    <span class="field-hint">JPG, PNG или WebP · до 5 МБ</span>
+                </label>
+                <input id="moment-image-input" class="visually-hidden" type="file"
+                    accept="image/png,image/jpeg,image/webp">
+                <label class="visually-hidden" for="moment-caption-input">Подпись к фото</label>
+                <input class="text-field" id="moment-caption-input" maxlength="120"
+                    placeholder="Например: первый снег, ночной Ташкент..." required>
+                <div class="moment-form-footer">
+                    <p class="moment-message" id="moment-message" role="status" aria-live="polite"></p>
+                    <button class="primary-button" id="add-moment-button" type="submit" disabled>Добавить момент</button>
+                </div>
+            </form>
+            <div class="moments-grid" id="moments-grid"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="help">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a class="brand" href="/list_profiles.html"><span class="brand-mark" aria-hidden="true">✳</span> momenti</a>
+                <p>Место для маленьких историй и настоящих моментов.</p>
+            </div>
+            <div class="footer-column">
+                <h2>Помощь</h2>
+                <a href="#daily-question">Как работает вопрос дня</a>
+                <a href="#moments-board">Как добавить момент</a>
+            </div>
+            <div class="footer-column">
+                <h2>Связь</h2>
+                <a href="tel:+9989502274574">+998 95 022-74-57</a>
+            </div>
+            <div class="footer-column donation-column">
+                <h2>Поддержать проект</h2>
+                <p>Запросить реквизиты для доната можно по телефону.</p>
+                <a class="donation-link" href="tel:+9989502274574">Уточнить реквизиты</a>
+            </div>
+            <p class="footer-note">Береги личные данные: не публикуй адрес, документы и платёжные данные.</p>
+        </div>
+    </footer>
+    <script src="/list_profiles.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>login page by Quvondiqovich</title>
+</head>
+
+<body>
+
+    <div class="container" id="container">
+        <div class="form-container sign-up">
+            <form id="register-form" method="post" action="/api/register">
+                <h1>Akkaunt Yaratish</h1>
+                <div class="social-icons">
+                    <a href="https://accounts.google.com/signup" class="icon" aria-label="Sign up with Google" title="Google" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google"></i></a>
+                    <a href="https://www.facebook.com/r.php" class="icon" aria-label="Sign up with Facebook" title="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://github.com/signup" class="icon" aria-label="Sign up with GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/signup" class="icon" aria-label="Sign up with LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+                <span>email bilan parolni ishlating!</span>
+                <input type="text" name="name" placeholder="Name" autocomplete="name" maxlength="80" required>
+                <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+                <input type="password" name="password" placeholder="Password" autocomplete="new-password" minlength="8" maxlength="128" required>
+                <p class="form-message" id="register-message" role="status" aria-live="polite"></p>
+                <button type="submit">ro'yxatdan o'tish</button>
+            </form>
+        </div>
+        <div class="form-container sign-in">
+            <form id="login-form" method="post" action="/api/login">
+                <h1>Kirish</h1>
+                <div class="social-icons">
+                    <a href="https://accounts.google.com/" class="icon" aria-label="Sign in with Google" title="Google" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google"></i></a>
+                    <a href="https://www.facebook.com/login/" class="icon" aria-label="Sign in with Facebook" title="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://github.com/login" class="icon" aria-label="Sign in with GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/login" class="icon" aria-label="Sign in with LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+                <span>email bilan parolni ishlating</span>
+                <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+                <input type="password" name="password" placeholder="Password" autocomplete="current-password" required>
+                <p class="form-message" id="login-message" role="status" aria-live="polite"></p>
+                <button type="submit">Kirish</button>
+            </form>
+        </div>
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1>Xush kelibsiz!</h1>
+                    <p>Saytning barcha xususiyatlaridan foydalanish uchun shaxsiy ma'lumotlaringizni kiriting</p>
+                    <button class="hidden" id="login">Sign In</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1>Salom Do'stim!!</h1>
+                    <p>Saytning barcha xususiyatlaridan foydalanish uchun shaxsiy ma'lumotlaringizni kiriting</p>
+                    <button class="hidden" id="register">Ro'yxatdan O'tish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
